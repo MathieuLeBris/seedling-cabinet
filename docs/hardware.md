@@ -26,20 +26,20 @@ Elle recense les composants nécessaires au projet, leurs références commercia
 <!-- BOM:START -->
 | ID | Composant | Fabricant | Référence | Quantité | Statut |
 | --- | --- | --- | --- | --- | --- |
-| CTRL-01 | Carte contr�leur | Espressif | WT32-SC01 Plus | 1 | Achet� |
-| SEN-01 | Capteur temp�rature / humidit� | Sensirion | SHT31 | 1 | en stock |
-| SEN-02 | Capteur CO2 | Sensirion | SCD40 | 17,58 � | true |
-| SEN-03 | Sonde temp�rature substrat Etage 1 | YOURRYONG DE | 763312624936 | 1 | Achet� |
-| SEN-04 | Sonde temp�rature substrat Etage 2 | YOURRYONG DE | 763312624936 | 1 | Achet� |
-| SEN-05 | Sonde temp�rature substrat Etage 3 | YOURRYONG DE | 763312624936 | 1 | Achet� |
-| EXT-01 | Extension d�interface MCP23017 | GERUI | CJMCU-2317 | 1 | Achet� |
-| REL-01 | Module Relais 5V DC 8 modules | ELEGOO | FR-EL-SM-005 | 1 | Achet� |
-| PWR-01 | Alimentation basse tension (5a) | MEAN WELL | HDR-60-5 | 1 | Achet� |
-| ACT-01 | Chauffage soufflant (1) | / | �quipement existant | 1 | Install� |
-| ACT-02 | Tapis chauffants(4) | / | �quipement existant | 1 | Install� |
-| ACT-03 | Eclairages(5) | / | �quipement existant | 1 | Install� |
-| ACT-04 | Humidificateur (1) | / | �quipement existant | 1 | Install� |
-| ACT-05 | Ventilateur de l�armoire | / | �quipement existant | 1 | Install� |
+| CTRL-01 | Carte contrôleur | Espressif | WT32-SC01 Plus | 1 | Acheté |
+| SEN-01 | Capteur température / humidité | Sensirion | SHT31 | 1 | en stock |
+| SEN-02 | Capteur CO2 | Sensirion | SCD40 | 1 | Acheté |
+| SEN-03 | Sonde température substrat Etage 1 | YOURRYONG DE | 763312624936 | 1 | Acheté |
+| SEN-04 | Sonde température substrat Etage 2 | YOURRYONG DE | 763312624936 | 1 | Acheté |
+| SEN-05 | Sonde température substrat Etage 3 | YOURRYONG DE | 763312624936 | 1 | Acheté |
+| EXT-01 | Extension d'interface MCP23017 | GERUI | CJMCU-2317 | 1 | Acheté |
+| REL-01 | Module Relais 5V DC 8 modules | ELEGOO | FR-EL-SM-005 | 1 | Acheté |
+| PWR-01 | Alimentation basse tension (5a) | MEAN WELL | HDR-60-5 | 1 | Acheté |
+| ACT-01 | Chauffage soufflant (1) | / | équipement existant | 1 | Installé |
+| ACT-02 | Tapis chauffants(4) | / | équipement existant | 1 | Installé |
+| ACT-03 | Eclairages(5) | / | équipement existant | 1 | Installé |
+| ACT-04 | Humidificateur (1) | / | équipement existant | 1 | Installé |
+| ACT-05 | Ventilateur de l'armoire | / | équipement existant | 1 | Installé |
 <!-- BOM:END -->
 
 ## 3. Architecture matérielle
@@ -101,20 +101,20 @@ Ce tableau est généré automatiquement à partir de `hardware/bom/components.c
 <!-- INTERFACES:START -->
 | Composant | Interface | Fonction | Affectation des broches |
 | --- | --- | --- | --- |
-| Carte contr�leur | GPIO / I�C | Contr�leur principal et �cran tactile | Non |
-| Capteur temp�rature / humidit� | I�C | Mesure environnementale | Oui |
-| Capteur CO2 | Mesure concentration CO2 |  | Non |
-| Sonde temp�rature substrat Etage 1 | MAX 31865+PT100 | Mesure temp�rature substrat 1, 1/3 du lot car il comprend 3 kits (PT100 et traitement d�acquisition) | Oui |
-| Sonde temp�rature substrat Etage 2 | MAX 31865+PT100 | Mesure temp�rature substrat 2, 1/3 du lot car il comprend 3 kits (PT100 et traitement d�acquisition) | Oui |
-| Sonde temp�rature substrat Etage 3 | MAX 31865+PT100 | Mesure temp�rature substrat 3, 1/3 du lot car il comprend 3 kits (PT100 et traitement d�acquisition) | Oui |
-| Extension d�interface MCP23017 | I2C | Permet d�ajouter des GPIO notamment pour les relais | Oui |
+| Carte contrôleur | GPIO / I2C | Contrôleur principal et écran tactile | Non |
+| Capteur température / humidité | I2C | Mesure environnementale | Oui |
+| Capteur CO2 | I2C | Mesure concentration CO2 | Oui |
+| Sonde température substrat Etage 1 | MAX 31865+PT100 | Mesure température substrat 1, 1/3 du lot car il comprend 3 kits (PT100 et traitement d'acquisition) | Oui |
+| Sonde température substrat Etage 2 | MAX 31865+PT100 | Mesure température substrat 2, 1/3 du lot car il comprend 3 kits (PT100 et traitement d'acquisition) | Oui |
+| Sonde température substrat Etage 3 | MAX 31865+PT100 | Mesure température substrat 3, 1/3 du lot car il comprend 3 kits (PT100 et traitement d'acquisition) | Oui |
+| Extension d'interface MCP23017 | I2C | Permet d'ajouter des GPIO notamment pour les relais | Oui |
 | Module Relais 5V DC 8 modules | GPIO | Piloter les actionneurs | Oui |
-| Alimentation basse tension (5a) | DC | Alimentation �lectronique 60w 5V | Non |
+| Alimentation basse tension (5a) | DC | Alimentation électronique 60w 5V | Non |
 | Chauffage soufflant (1) | Relais | Chauffage de l'armoire | Non |
 | Tapis chauffants(4) | Relais | Chauffage du substrat | Non |
-| Eclairages(5) | Relais | Eclairage de l�armoire | Non |
+| Eclairages(5) | Relais | Eclairage de l'armoire | Non |
 | Humidificateur (1) | Relais | Humidficateur si elle est trop seche | Non |
-| Ventilateur de l�armoire | Relais | Faire circuler l�air dans l�armoire | Non |
+| Ventilateur de l'armoire | Relais | Faire circuler l'air dans l'armoire | Non |
 <!-- INTERFACES:END -->
 
 Les principales interfaces envisagées sont :
