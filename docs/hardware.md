@@ -26,13 +26,20 @@ Elle recense les composants nécessaires au projet, leurs références commercia
 <!-- BOM:START -->
 | ID | Composant | Fabricant | Référence | Quantité | Statut |
 | --- | --- | --- | --- | --- | --- |
-| CTRL-01 | Carte contrôleur | Espressif | WT32-SC01 Plus | 1 | À étudier |
-| SEN-01 | Capteur température / humidité | Sensirion | SHT31 | 1 | À étudier |
-| SEN-02 | Capteur CO2 | Sensirion | SCD41 | 1 | À étudier |
-| SEN-03 | Sonde température | Analog Devices | DS18B20 | 1 | À étudier |
-| ACT-01 | Chauffage soufflant | À définir | Équipement existant | 1 | Installé |
-| ACT-02 | Tapis chauffant | À définir | Équipement existant | 1 | Installé |
-| PWR-01 | Alimentation basse tension | À définir | À définir | 1 | À étudier |
+| CTRL-01 | Carte contr�leur | Espressif | WT32-SC01 Plus | 1 | Achet� |
+| SEN-01 | Capteur temp�rature / humidit� | Sensirion | SHT31 | 1 | en stock |
+| SEN-02 | Capteur CO2 | Sensirion | SCD40 | 17,58 � | true |
+| SEN-03 | Sonde temp�rature substrat Etage 1 | YOURRYONG DE | 763312624936 | 1 | Achet� |
+| SEN-04 | Sonde temp�rature substrat Etage 2 | YOURRYONG DE | 763312624936 | 1 | Achet� |
+| SEN-05 | Sonde temp�rature substrat Etage 3 | YOURRYONG DE | 763312624936 | 1 | Achet� |
+| EXT-01 | Extension d�interface MCP23017 | GERUI | CJMCU-2317 | 1 | Achet� |
+| REL-01 | Module Relais 5V DC 8 modules | ELEGOO | FR-EL-SM-005 | 1 | Achet� |
+| PWR-01 | Alimentation basse tension (5a) | MEAN WELL | HDR-60-5 | 1 | Achet� |
+| ACT-01 | Chauffage soufflant (1) | / | �quipement existant | 1 | Install� |
+| ACT-02 | Tapis chauffants(4) | / | �quipement existant | 1 | Install� |
+| ACT-03 | Eclairages(5) | / | �quipement existant | 1 | Install� |
+| ACT-04 | Humidificateur (1) | / | �quipement existant | 1 | Install� |
+| ACT-05 | Ventilateur de l�armoire | / | �quipement existant | 1 | Install� |
 <!-- BOM:END -->
 
 ## 3. Architecture matérielle
@@ -94,13 +101,20 @@ Ce tableau est généré automatiquement à partir de `hardware/bom/components.c
 <!-- INTERFACES:START -->
 | Composant | Interface | Fonction | Affectation des broches |
 | --- | --- | --- | --- |
-| Carte contrôleur | GPIO / I²C | Contrôleur principal et écran tactile | Oui |
-| Capteur température / humidité | I²C | Mesure environnementale | Oui |
-| Capteur CO2 | I²C | Mesure concentration CO2 | Oui |
-| Sonde température | 1-Wire | Mesure température substrat | Oui |
-| Chauffage soufflant | Relais | Chauffage de l'armoire | Oui |
-| Tapis chauffant | Relais | Chauffage du substrat | Oui |
-| Alimentation basse tension | DC | Alimentation électronique | Non |
+| Carte contr�leur | GPIO / I�C | Contr�leur principal et �cran tactile | Non |
+| Capteur temp�rature / humidit� | I�C | Mesure environnementale | Oui |
+| Capteur CO2 | Mesure concentration CO2 |  | Non |
+| Sonde temp�rature substrat Etage 1 | MAX 31865+PT100 | Mesure temp�rature substrat 1, 1/3 du lot car il comprend 3 kits (PT100 et traitement d�acquisition) | Oui |
+| Sonde temp�rature substrat Etage 2 | MAX 31865+PT100 | Mesure temp�rature substrat 2, 1/3 du lot car il comprend 3 kits (PT100 et traitement d�acquisition) | Oui |
+| Sonde temp�rature substrat Etage 3 | MAX 31865+PT100 | Mesure temp�rature substrat 3, 1/3 du lot car il comprend 3 kits (PT100 et traitement d�acquisition) | Oui |
+| Extension d�interface MCP23017 | I2C | Permet d�ajouter des GPIO notamment pour les relais | Oui |
+| Module Relais 5V DC 8 modules | GPIO | Piloter les actionneurs | Oui |
+| Alimentation basse tension (5a) | DC | Alimentation �lectronique 60w 5V | Non |
+| Chauffage soufflant (1) | Relais | Chauffage de l'armoire | Non |
+| Tapis chauffants(4) | Relais | Chauffage du substrat | Non |
+| Eclairages(5) | Relais | Eclairage de l�armoire | Non |
+| Humidificateur (1) | Relais | Humidficateur si elle est trop seche | Non |
+| Ventilateur de l�armoire | Relais | Faire circuler l�air dans l�armoire | Non |
 <!-- INTERFACES:END -->
 
 Les principales interfaces envisagées sont :
@@ -131,12 +145,55 @@ Le tableau ci-dessous est généré automatiquement à partir de ce fichier.
 <!-- PINS:START -->
 | ID composant | Composant | Signal | GPIO | Interface | Direction | Statut | Remarques |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CTRL-01 | Carte contrôleur | À définir | À définir | À définir | À définir | À définir | À définir |
-| SEN-01 | Capteur température / humidité | À définir | À définir | À définir | À définir | À définir | À définir |
-| SEN-02 | Capteur CO2 | À définir | À définir | À définir | À définir | À définir | À définir |
-| SEN-03 | Sonde température | À définir | À définir | À définir | À définir | À définir | À définir |
-| ACT-01 | Chauffage soufflant | À définir | À définir | À définir | À définir | À définir | À définir |
-| ACT-02 | Tapis chauffant | À définir | À définir | À définir | À définir | À définir | À définir |
+| CTRL-01 | Carte contrôleur | SPI_SCK | GPIO10 | SPI | Sortie | Affecté | Horloge commune aux 3 MAX31865 |
+| CTRL-01 | Carte contrôleur | SPI_MOSI | GPIO11 | SPI | Sortie | Affecté | Données ESP32 vers les 3 MAX31865 |
+| CTRL-01 | Carte contrôleur | SPI_MISO | GPIO12 | SPI | Entrée | Affecté | Données des 3 MAX31865 vers ESP32 |
+| CTRL-01 | Carte contrôleur | GPIO_RESERVE | GPIO13 | GPIO | Entrée/Sortie | Réservé | GPIO disponible pour une évolution |
+| CTRL-01 | Carte contrôleur | I2C_SDA | GPIO14 | I2C | Bidirectionnel | Affecté | Bus I2C partagé |
+| CTRL-01 | Carte contrôleur | I2C_SCL | GPIO21 | I2C | Sortie | Affecté | Horloge du bus I2C partagé |
+| SEN-01 | Capteur température / humidité | SDA | GPIO14 | I2C | Bidirectionnel | Affecté | Adresse I2C 0x44 |
+| SEN-01 | Capteur température / humidité | SCL | GPIO21 | I2C | Entrée | Affecté | Adresse I2C 0x44 |
+| SEN-02 | Capteur CO2 | SDA | GPIO14 | I2C | Bidirectionnel | Affecté | Adresse I2C 0x62 |
+| SEN-02 | Capteur CO2 | SCL | GPIO21 | I2C | Entrée | Affecté | Adresse I2C 0x62 |
+| SEN-03 | Sonde température substrat Etage 1 | SCK | GPIO10 | SPI | Entrée | Affecté | MAX31865 étage 1, bus SPI partagé |
+| SEN-03 | Sonde température substrat Etage 1 | MOSI | GPIO11 | SPI | Entrée | Affecté | MAX31865 étage 1, bus SPI partagé |
+| SEN-03 | Sonde température substrat Etage 1 | MISO | GPIO12 | SPI | Sortie | Affecté | MAX31865 étage 1, bus SPI partagé |
+| SEN-03 | Sonde température substrat Etage 1 | CS | GPA0 | SPI via MCP23017 | Entrée | À valider | Sélection MAX31865 étage 1, actif LOW |
+| SEN-04 | Sonde température substrat Etage 2 | SCK | GPIO10 | SPI | Entrée | Affecté | MAX31865 étage 2, bus SPI partagé |
+| SEN-04 | Sonde température substrat Etage 2 | MOSI | GPIO11 | SPI | Entrée | Affecté | MAX31865 étage 2, bus SPI partagé |
+| SEN-04 | Sonde température substrat Etage 2 | MISO | GPIO12 | SPI | Sortie | Affecté | MAX31865 étage 2, bus SPI partagé |
+| SEN-04 | Sonde température substrat Etage 2 | CS | GPA1 | SPI via MCP23017 | Entrée | À valider | Sélection MAX31865 étage 2, actif LOW |
+| SEN-05 | Sonde température substrat Etage 3 | SCK | GPIO10 | SPI | Entrée | Affecté | MAX31865 étage 3, bus SPI partagé |
+| SEN-05 | Sonde température substrat Etage 3 | MOSI | GPIO11 | SPI | Entrée | Affecté | MAX31865 étage 3, bus SPI partagé |
+| SEN-05 | Sonde température substrat Etage 3 | MISO | GPIO12 | SPI | Sortie | Affecté | MAX31865 étage 3, bus SPI partagé |
+| SEN-05 | Sonde température substrat Etage 3 | CS | GPA2 | SPI via MCP23017 | Entrée | À valider | Sélection MAX31865 étage 3, actif LOW |
+| EXT-01 | Extension d'interface MCP23017 | SDA | GPIO14 | I2C | Bidirectionnel | Affecté | Adresse I2C 0x20 |
+| EXT-01 | Extension d'interface MCP23017 | SCL | GPIO21 | I2C | Entrée | Affecté | Horloge du bus I2C |
+| EXT-01 | Extension d'interface MCP23017 | GPA0 | GPA0 | GPIO | Sortie | Affecté | CS MAX31865 étage 1 |
+| EXT-01 | Extension d'interface MCP23017 | GPA1 | GPA1 | GPIO | Sortie | Affecté | CS MAX31865 étage 2 |
+| EXT-01 | Extension d'interface MCP23017 | GPA2 | GPA2 | GPIO | Sortie | Affecté | CS MAX31865 étage 3 |
+| EXT-01 | Extension d'interface MCP23017 | GPB0 | GPB0 | GPIO | Sortie | À valider | Commande relais K1 chauffage soufflant |
+| EXT-01 | Extension d'interface MCP23017 | GPB1 | GPB1 | GPIO | Sortie | À valider | Commande relais K2 tapis chauffants |
+| EXT-01 | Extension d'interface MCP23017 | GPB2 | GPB2 | GPIO | Sortie | À valider | Commande relais K3 éclairages |
+| EXT-01 | Extension d'interface MCP23017 | GPB3 | GPB3 | GPIO | Sortie | À valider | Commande relais K4 humidificateur |
+| EXT-01 | Extension d'interface MCP23017 | GPB4 | GPB4 | GPIO | Sortie | À valider | Commande relais K5 ventilateur |
+| EXT-01 | Extension d'interface MCP23017 | GPB5 | GPB5 | GPIO | Sortie | Réservé | Sortie disponible |
+| EXT-01 | Extension d'interface MCP23017 | GPB6 | GPB6 | GPIO | Sortie | Réservé | Sortie disponible |
+| EXT-01 | Extension d'interface MCP23017 | GPB7 | GPB7 | GPIO | Sortie | Réservé | Sortie disponible |
+| EXT-01 | Extension d'interface MCP23017 | GPA3-GPA7 | GPA3-GPA7 | GPIO | Sortie | Réservé | Sorties disponibles |
+| REL-01 | Module Relais 5V DC 8 modules | IN1 | GPB0 | GPIO via interface adaptation | Entrée | À valider | Relais K1 chauffage soufflant |
+| REL-01 | Module Relais 5V DC 8 modules | IN2 | GPB1 | GPIO via interface adaptation | Entrée | À valider | Relais K2 tapis chauffants |
+| REL-01 | Module Relais 5V DC 8 modules | IN3 | GPB2 | GPIO via interface adaptation | Entrée | À valider | Relais K3 éclairages |
+| REL-01 | Module Relais 5V DC 8 modules | IN4 | GPB3 | GPIO via interface adaptation | Entrée | À valider | Relais K4 humidificateur |
+| REL-01 | Module Relais 5V DC 8 modules | IN5 | GPB4 | GPIO via interface adaptation | Entrée | À valider | Relais K5 ventilateur |
+| REL-01 | Module Relais 5V DC 8 modules | IN6 | Non connecté | GPIO | Entrée | Réservé | Relais disponible |
+| REL-01 | Module Relais 5V DC 8 modules | IN7 | Non connecté | GPIO | Entrée | Réservé | Relais disponible |
+| REL-01 | Module Relais 5V DC 8 modules | IN8 | Non connecté | GPIO | Entrée | Réservé | Relais disponible |
+| ACT-01 | Chauffage soufflant | Commande | K1 / IN1 | Relais | Entrée | À valider | Pilotage par relais K1 |
+| ACT-02 | Tapis chauffants | Commande | K2 / IN2 | Relais | Entrée | À valider | Commande groupée des 4 tapis |
+| ACT-03 | Eclairages | Commande | K3 / IN3 | Relais | Entrée | À valider | Commande groupée des 5 éclairages |
+| ACT-04 | Humidificateur | Commande | K4 / IN4 | Relais | Entrée | À valider | Pilotage par relais K4 |
+| ACT-05 | Ventilateur de l'armoire | Commande | K5 / IN5 | Relais | Entrée | À valider | Pilotage par relais K5 |
 <!-- PINS:END -->
 
 ### 5.1. Règles d'affectation

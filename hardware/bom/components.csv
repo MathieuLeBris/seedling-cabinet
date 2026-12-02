@@ -1,15 +1,15 @@
-id;name;manufacturer;reference;supplier;url;quantity;unit_price;status;pin_assignment_required;interface ESP 32;notes
-CTRL-01;Carte contrôleur;Espressif;WT32-SC01 Plus;Amazon;https://www.amazon.fr/gp/product/B0G44L6D8F/ref=ox_sc_act_title_4?smid=AMNMACWVKIZXM&psc=1;1;40,78 €;Acheté;false;GPIO / I²C;Contrôleur principal et écran tactile
-SEN-01;Capteur température / humidité;Sensirion;SHT31;/;/;1;0,00 €;en stock;true;I²C;Mesure environnementale
-SEN-02;Capteur CO2;Sensirion;SCD40;Amazon;module de capteur de dioxyde de carbone SCD40 SCD41 avec détection de température et d'humidité, capteur de gaz 400–2000 ppm, interface I2C pour surveillance de la qualité de l'air HVAC Smart Home;1;17,58 €;Acheté;true;I²C;Mesure concentration CO2
-SEN-03;Sonde température substrat Etage 1;YOURRYONG DE ;763312624936;Amazon;https://www.amazon.fr/gp/product/B0DS4V188N/ref=ox_sc_act_title_5?smid=A2SQH2225NS6H6&psc=1;1;8,70 €;Acheté;true;MAX 31865+PT100;Mesure température substrat 1, 1/3 du lot car il comprend 3 kits (PT100 et traitement d’acquisition)
-SEN-04;Sonde température substrat Etage 2;YOURRYONG DE ;763312624936;Amazon;https://www.amazon.fr/gp/product/B0DS4V188N/ref=ox_sc_act_title_5?smid=A2SQH2225NS6H6&psc=1;1;8,70 €;Acheté;true;MAX 31865+PT100;Mesure température substrat 2, 1/3 du lot car il comprend 3 kits (PT100 et traitement d’acquisition)
-SEN-05;Sonde température substrat Etage 3;YOURRYONG DE ;763312624936;Amazon;https://www.amazon.fr/gp/product/B0DS4V188N/ref=ox_sc_act_title_5?smid=A2SQH2225NS6H6&psc=1;1;8,70 €;Acheté;true;MAX 31865+PT100;Mesure température substrat 3, 1/3 du lot car il comprend 3 kits (PT100 et traitement d’acquisition)
-EXT-01;Extension d’interface MCP23017;GERUI ;CJMCU-2317;Amazon;https://www.amazon.fr/gp/product/B0DGKKR9BV/ref=ox_sc_act_title_2?smid=A2WSSX5YFMIMA4&th=1;1;12,55 €;Acheté;true;I2C ;Permet d’ajouter des GPIO notamment pour les relais 
-REL-01;Module Relais 5V DC 8 modules;ELEGOO;FR-EL-SM-005;Amazon;https://www.amazon.fr/gp/product/B06XL1F53G/ref=ox_sc_act_title_1?smid=A2AC9IE1506MQ8&psc=1;1;11,99 €;Acheté;true;GPIO;Piloter les actionneurs
-PWR-01;Alimentation basse tension (5a);MEAN WELL;HDR-60-5 ;Amazon;https://www.amazon.fr/gp/product/B06XWQWQ1S/ref=ewc_pr_img_2?smid=A1X6FK5RDHNB96&th=1;1;20,21 €;Acheté;false;DC;Alimentation électronique 60w 5V
-ACT-01;Chauffage soufflant (1);/;Équipement existant;;;1;;Installé;false;Relais;Chauffage de l'armoire
-ACT-02;Tapis chauffants(4);/;Équipement existant;;;1;;Installé;false;Relais;Chauffage du substrat
-ACT-03;Eclairages(5);/;Équipement existant;;;1;;Installé;false;Relais;Eclairage de l’armoire
-ACT-04;Humidificateur (1);/;Équipement existant;;;1;;Installé;false;Relais;Humidficateur si elle est trop seche
-ACT-05;Ventilateur de l’armoire;/;Équipement existant;;;1;;Installé;false;Relais;Faire circuler l’air dans l’armoire
+id;name;manufacturer;reference;supplier;url;quantity;unit_price;status;pin_assignment_required;interface;notes
+CTRL-01;Carte contrï¿½leur;Espressif;WT32-SC01 Plus;Amazon;https://www.amazon.fr/gp/product/B0G44L6D8F/ref=ox_sc_act_title_4?smid=AMNMACWVKIZXM&psc=1;1;40,78 ï¿½;Achetï¿½;false;GPIO / Iï¿½C;Contrï¿½leur principal et ï¿½cran tactile
+SEN-01;Capteur tempï¿½rature / humiditï¿½;Sensirion;SHT31;/;/;1;0,00 ï¿½;en stock;true;Iï¿½C;Mesure environnementale
+SEN-02;Capteur CO2;Sensirion;SCD40;Amazon;https://www.amazon.fr/gp/product/B0DS4V188N/ref=ox_sc_act_title_5?smid=A2SQH2225NS6H6&psc=1;17,58 ï¿½;Achetï¿½;true;Iï¿½C;Mesure concentration CO2
+SEN-03;Sonde tempï¿½rature substrat Etage 1;YOURRYONG DE ;763312624936;Amazon;https://www.amazon.fr/gp/product/B0DS4V188N/ref=ox_sc_act_title_5?smid=A2SQH2225NS6H6&psc=1;1;8,70 ï¿½;Achetï¿½;true;MAX 31865+PT100;Mesure tempï¿½rature substrat 1, 1/3 du lot car il comprend 3 kits (PT100 et traitement dï¿½acquisition)
+SEN-04;Sonde tempï¿½rature substrat Etage 2;YOURRYONG DE ;763312624936;Amazon;https://www.amazon.fr/gp/product/B0DS4V188N/ref=ox_sc_act_title_5?smid=A2SQH2225NS6H6&psc=1;1;8,70 ï¿½;Achetï¿½;true;MAX 31865+PT100;Mesure tempï¿½rature substrat 2, 1/3 du lot car il comprend 3 kits (PT100 et traitement dï¿½acquisition)
+SEN-05;Sonde tempï¿½rature substrat Etage 3;YOURRYONG DE ;763312624936;Amazon;https://www.amazon.fr/gp/product/B0DS4V188N/ref=ox_sc_act_title_5?smid=A2SQH2225NS6H6&psc=1;1;8,70 ï¿½;Achetï¿½;true;MAX 31865+PT100;Mesure tempï¿½rature substrat 3, 1/3 du lot car il comprend 3 kits (PT100 et traitement dï¿½acquisition)
+EXT-01;Extension dï¿½interface MCP23017;GERUI ;CJMCU-2317;Amazon;https://www.amazon.fr/gp/product/B0DGKKR9BV/ref=ox_sc_act_title_2?smid=A2WSSX5YFMIMA4&th=1;1;12,55 ï¿½;Achetï¿½;true;I2C ;Permet dï¿½ajouter des GPIO notamment pour les relais 
+REL-01;Module Relais 5V DC 8 modules;ELEGOO;FR-EL-SM-005;Amazon;https://www.amazon.fr/gp/product/B06XL1F53G/ref=ox_sc_act_title_1?smid=A2AC9IE1506MQ8&psc=1;1;11,99 ï¿½;Achetï¿½;true;GPIO;Piloter les actionneurs
+PWR-01;Alimentation basse tension (5a);MEAN WELL;HDR-60-5;Amazon;https://www.amazon.fr/gp/product/B06XWQWQ1S/ref=ewc_pr_img_2?smid=A1X6FK5RDHNB96&th=1;1;20,21 ï¿½;Achetï¿½;false;DC;Alimentation ï¿½lectronique 60w 5V
+ACT-01;Chauffage soufflant (1);/;ï¿½quipement existant;;;1;;Installï¿½;false;Relais;Chauffage de l'armoire
+ACT-02;Tapis chauffants(4);/;ï¿½quipement existant;;;1;;Installï¿½;false;Relais;Chauffage du substrat
+ACT-03;Eclairages(5);/;ï¿½quipement existant;;;1;;Installï¿½;false;Relais;Eclairage de lï¿½armoire
+ACT-04;Humidificateur (1);/;ï¿½quipement existant;;;1;;Installï¿½;false;Relais;Humidficateur si elle est trop seche
+ACT-05;Ventilateur de lï¿½armoire;/;ï¿½quipement existant;;;1;;Installï¿½;false;Relais;Faire circuler lï¿½air dans lï¿½armoire
