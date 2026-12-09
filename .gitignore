@@ -24,3 +24,5 @@ __pycache__/
 
 # PlatformIO
 .pio/
+
+/hardware/CCDE_seedling_cabinet

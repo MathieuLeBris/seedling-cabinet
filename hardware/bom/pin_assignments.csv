@@ -1,50 +1,69 @@
-﻿component_id;component_name;signal;gpio;interface;direction;status;notes
-CTRL-01;Carte contrôleur;SPI_SCK;GPIO10;SPI;Sortie;Affecté;Horloge commune aux 3 MAX31865
-CTRL-01;Carte contrôleur;SPI_MOSI;GPIO11;SPI;Sortie;Affecté;Données ESP32 vers les 3 MAX31865
-CTRL-01;Carte contrôleur;SPI_MISO;GPIO12;SPI;Entrée;Affecté;Données des 3 MAX31865 vers ESP32
-CTRL-01;Carte contrôleur;GPIO_RESERVE;GPIO13;GPIO;Entrée/Sortie;Réservé;GPIO disponible pour une évolution
-CTRL-01;Carte contrôleur;I2C_SDA;GPIO14;I2C;Bidirectionnel;Affecté;Bus I2C partagé
-CTRL-01;Carte contrôleur;I2C_SCL;GPIO21;I2C;Sortie;Affecté;Horloge du bus I2C partagé
-SEN-01;Capteur température / humidité;SDA;GPIO14;I2C;Bidirectionnel;Affecté;Adresse I2C 0x44
-SEN-01;Capteur température / humidité;SCL;GPIO21;I2C;Entrée;Affecté;Adresse I2C 0x44
-SEN-02;Capteur CO2;SDA;GPIO14;I2C;Bidirectionnel;Affecté;Adresse I2C 0x62
-SEN-02;Capteur CO2;SCL;GPIO21;I2C;Entrée;Affecté;Adresse I2C 0x62
-SEN-03;Sonde température substrat Etage 1;SCK;GPIO10;SPI;Entrée;Affecté;MAX31865 étage 1, bus SPI partagé
-SEN-03;Sonde température substrat Etage 1;MOSI;GPIO11;SPI;Entrée;Affecté;MAX31865 étage 1, bus SPI partagé
-SEN-03;Sonde température substrat Etage 1;MISO;GPIO12;SPI;Sortie;Affecté;MAX31865 étage 1, bus SPI partagé
-SEN-03;Sonde température substrat Etage 1;CS;GPA0;SPI via MCP23017;Entrée;À valider;Sélection MAX31865 étage 1, actif LOW
-SEN-04;Sonde température substrat Etage 2;SCK;GPIO10;SPI;Entrée;Affecté;MAX31865 étage 2, bus SPI partagé
-SEN-04;Sonde température substrat Etage 2;MOSI;GPIO11;SPI;Entrée;Affecté;MAX31865 étage 2, bus SPI partagé
-SEN-04;Sonde température substrat Etage 2;MISO;GPIO12;SPI;Sortie;Affecté;MAX31865 étage 2, bus SPI partagé
-SEN-04;Sonde température substrat Etage 2;CS;GPA1;SPI via MCP23017;Entrée;À valider;Sélection MAX31865 étage 2, actif LOW
-SEN-05;Sonde température substrat Etage 3;SCK;GPIO10;SPI;Entrée;Affecté;MAX31865 étage 3, bus SPI partagé
-SEN-05;Sonde température substrat Etage 3;MOSI;GPIO11;SPI;Entrée;Affecté;MAX31865 étage 3, bus SPI partagé
-SEN-05;Sonde température substrat Etage 3;MISO;GPIO12;SPI;Sortie;Affecté;MAX31865 étage 3, bus SPI partagé
-SEN-05;Sonde température substrat Etage 3;CS;GPA2;SPI via MCP23017;Entrée;À valider;Sélection MAX31865 étage 3, actif LOW
-EXT-01;Extension d'interface MCP23017;SDA;GPIO14;I2C;Bidirectionnel;Affecté;Adresse I2C 0x20
-EXT-01;Extension d'interface MCP23017;SCL;GPIO21;I2C;Entrée;Affecté;Horloge du bus I2C
-EXT-01;Extension d'interface MCP23017;GPA0;GPA0;GPIO;Sortie;Affecté;CS MAX31865 étage 1
-EXT-01;Extension d'interface MCP23017;GPA1;GPA1;GPIO;Sortie;Affecté;CS MAX31865 étage 2
-EXT-01;Extension d'interface MCP23017;GPA2;GPA2;GPIO;Sortie;Affecté;CS MAX31865 étage 3
-EXT-01;Extension d'interface MCP23017;GPB0;GPB0;GPIO;Sortie;À valider;Commande relais K1 chauffage soufflant
-EXT-01;Extension d'interface MCP23017;GPB1;GPB1;GPIO;Sortie;À valider;Commande relais K2 tapis chauffants
-EXT-01;Extension d'interface MCP23017;GPB2;GPB2;GPIO;Sortie;À valider;Commande relais K3 éclairages
-EXT-01;Extension d'interface MCP23017;GPB3;GPB3;GPIO;Sortie;À valider;Commande relais K4 humidificateur
-EXT-01;Extension d'interface MCP23017;GPB4;GPB4;GPIO;Sortie;À valider;Commande relais K5 ventilateur
-EXT-01;Extension d'interface MCP23017;GPB5;GPB5;GPIO;Sortie;Réservé;Sortie disponible
-EXT-01;Extension d'interface MCP23017;GPB6;GPB6;GPIO;Sortie;Réservé;Sortie disponible
-EXT-01;Extension d'interface MCP23017;GPB7;GPB7;GPIO;Sortie;Réservé;Sortie disponible
-EXT-01;Extension d'interface MCP23017;GPA3-GPA7;GPA3-GPA7;GPIO;Sortie;Réservé;Sorties disponibles
-REL-01;Module Relais 5V DC 8 modules;IN1;GPB0;GPIO via interface adaptation;Entrée;À valider;Relais K1 chauffage soufflant
-REL-01;Module Relais 5V DC 8 modules;IN2;GPB1;GPIO via interface adaptation;Entrée;À valider;Relais K2 tapis chauffants
-REL-01;Module Relais 5V DC 8 modules;IN3;GPB2;GPIO via interface adaptation;Entrée;À valider;Relais K3 éclairages
-REL-01;Module Relais 5V DC 8 modules;IN4;GPB3;GPIO via interface adaptation;Entrée;À valider;Relais K4 humidificateur
-REL-01;Module Relais 5V DC 8 modules;IN5;GPB4;GPIO via interface adaptation;Entrée;À valider;Relais K5 ventilateur
-REL-01;Module Relais 5V DC 8 modules;IN6;Non connecté;GPIO;Entrée;Réservé;Relais disponible
-REL-01;Module Relais 5V DC 8 modules;IN7;Non connecté;GPIO;Entrée;Réservé;Relais disponible
-REL-01;Module Relais 5V DC 8 modules;IN8;Non connecté;GPIO;Entrée;Réservé;Relais disponible
-ACT-01;Chauffage soufflant;Commande;K1 / IN1;Relais;Entrée;À valider;Pilotage par relais K1
-ACT-02;Tapis chauffants;Commande;K2 / IN2;Relais;Entrée;À valider;Commande groupée des 4 tapis
-ACT-03;Eclairages;Commande;K3 / IN3;Relais;Entrée;À valider;Commande groupée des 5 éclairages
-ACT-04;Humidificateur;Commande;K4 / IN4;Relais;Entrée;À valider;Pilotage par relais K4
-ACT-05;Ventilateur de l'armoire;Commande;K5 / IN5;Relais;Entrée;À valider;Pilotage par relais K5
+﻿component_id;component_name;signal;gpio;interface;direction;status;notes	
+CTRL-01;Carte contrôleur;SPI_SCK;GPIO10;SPI;Sortie;Affecté;Horloge commune aux trois modules MAX31865	
+CTRL-01;Carte contrôleur;SPI_MOSI;GPIO11;SPI;Sortie;Affecté;Données WT32 vers les trois MAX31865	
+CTRL-01;Carte contrôleur;SPI_MISO;GPIO12;SPI;Entrée;Affecté;Données des MAX31865 vers WT32	
+CTRL-01;Carte contrôleur;GPIO_RESERVE;GPIO13;GPIO;Entrée/Sortie;Réservé;Réserve ; ne pas considérer comme affectation validée sans vérification de la révision WT32	
+CTRL-01;Carte contrôleur;I2C_SDA;GPIO14;I2C;Bidirectionnel;Affecté;Bus I2C partagé	
+CTRL-01;Carte contrôleur;I2C_SCL;GPIO21;I2C;Sortie;Affecté;Horloge du bus I2C partagé	
+SEN-01;Capteur température / humidité;SDA;GPIO14;I2C;Bidirectionnel;Affecté;Adresse I2C 0x44	
+SEN-01;Capteur température / humidité;SCL;GPIO21;I2C;Entrée;Affecté;Adresse I2C 0x44	
+SEN-02;Capteur CO2;SDA;GPIO14;I2C;Bidirectionnel;Affecté;Adresse I2C 0x62	
+SEN-02;Capteur CO2;SCL;GPIO21;I2C;Entrée;Affecté;Adresse I2C 0x62	
+SEN-03;Sonde température substrat Etage 1;SCK;GPIO10;SPI;Entrée;Affecté;CLK/SCK du module MAX31865 ; bus partagé	
+SEN-03;Sonde température substrat Etage 1;SDI / MOSI;GPIO11;SPI;Entrée;Affecté;Données vers le module MAX31865 ; bus partagé	
+SEN-03;Sonde température substrat Etage 1;SDO / MISO;GPIO12;SPI;Sortie;Affecté;Données du module MAX31865 ; bus partagé	
+SEN-03;Sonde température substrat Etage 1;CS;GPA0;GPIO via MCP23017;Entrée;Affecté;CS actif à l'état bas ; sortie MCP23017 dédiée	
+SEN-03;Sonde température substrat Etage 1;PT100_FIL_1;F+;PT100 / borne module;Entrée analogique via MAX31865;À câbler;Premier conducteur de la PT100 ; côté paire de fils reliés au même côté de l'élément	
+SEN-03;Sonde température substrat Etage 1;PT100_FIL_2;RTD+;PT100 / borne module;Entrée analogique via MAX31865;À câbler;Deuxième conducteur ; même côté de l'élément que PT100_FIL_1	
+SEN-03;Sonde température substrat Etage 1;PT100_FIL_3;RTD-;PT100 / borne module;Entrée analogique via MAX31865;À câbler;Troisième conducteur ; autre côté de l'élément résistif	
+SEN-03;Sonde température substrat Etage 1;PONT_F-_RTD-;F- ↔ RTD-;Pontage sur module;Liaison;À vérifier;Pour le type de breakout décrit : F- doit être relié à RTD- par le cavalier/pont prévu. Vérifier la sérigraphie et les jumpers du module avant câblage.	
+SEN-03;Sonde température substrat Etage 1;CONFIG_3_FILS;FORCE2 ↔ FORCE+;Configuration interne MAX31865;Liaison;À vérifier;En mode 3 fils, FORCE2 est relié à FORCE+ côté circuit MAX31865 ; sur un breakout cette liaison peut être réalisée par ses pistes/jumpers.	
+SEN-04;Sonde température substrat Etage 2;SCK;GPIO10;SPI;Entrée;Affecté;CLK/SCK du module MAX31865 ; bus partagé	
+SEN-04;Sonde température substrat Etage 2;SDI / MOSI;GPIO11;SPI;Entrée;Affecté;Données vers le module MAX31865 ; bus partagé	
+SEN-04;Sonde température substrat Etage 2;SDO / MISO;GPIO12;SPI;Sortie;Affecté;Données du module MAX31865 ; bus partagé	
+SEN-04;Sonde température substrat Etage 2;CS;GPA1;GPIO via MCP23017;Entrée;Affecté;CS actif à l'état bas ; sortie MCP23017 dédiée	
+SEN-04;Sonde température substrat Etage 2;PT100_FIL_1;F+;PT100 / borne module;Entrée analogique via MAX31865;À câbler;Premier conducteur de la PT100 ; côté paire de fils reliés au même côté de l'élément	
+SEN-04;Sonde température substrat Etage 2;PT100_FIL_2;RTD+;PT100 / borne module;Entrée analogique via MAX31865;À câbler;Deuxième conducteur ; même côté de l'élément que PT100_FIL_1	
+SEN-04;Sonde température substrat Etage 2;PT100_FIL_3;RTD-;PT100 / borne module;Entrée analogique via MAX31865;À câbler;Troisième conducteur ; autre côté de l'élément résistif	
+SEN-04;Sonde température substrat Etage 2;PONT_F-_RTD-;F- ↔ RTD-;Pontage sur module;Liaison;À vérifier;Pour le type de breakout décrit : F- doit être relié à RTD- par le cavalier/pont prévu. Vérifier la sérigraphie et les jumpers du module avant câblage.	
+SEN-04;Sonde température substrat Etage 2;CONFIG_3_FILS;FORCE2 ↔ FORCE+;Configuration interne MAX31865;Liaison;À vérifier;En mode 3 fils, FORCE2 est relié à FORCE+ côté circuit MAX31865 ; sur un breakout cette liaison peut être réalisée par ses pistes/jumpers.	
+SEN-05;Sonde température substrat Etage 3;SCK;GPIO10;SPI;Entrée;Affecté;CLK/SCK du module MAX31865 ; bus partagé	
+SEN-05;Sonde température substrat Etage 3;SDI / MOSI;GPIO11;SPI;Entrée;Affecté;Données vers le module MAX31865 ; bus partagé	
+SEN-05;Sonde température substrat Etage 3;SDO / MISO;GPIO12;SPI;Sortie;Affecté;Données du module MAX31865 ; bus partagé	
+SEN-05;Sonde température substrat Etage 3;CS;GPA2;GPIO via MCP23017;Entrée;Affecté;CS actif à l'état bas ; sortie MCP23017 dédiée	
+SEN-05;Sonde température substrat Etage 3;PT100_FIL_1;F+;PT100 / borne module;Entrée analogique via MAX31865;À câbler;Premier conducteur de la PT100 ; côté paire de fils reliés au même côté de l'élément	
+SEN-05;Sonde température substrat Etage 3;PT100_FIL_2;RTD+;PT100 / borne module;Entrée analogique via MAX31865;À câbler;Deuxième conducteur ; même côté de l'élément que PT100_FIL_1	
+SEN-05;Sonde température substrat Etage 3;PT100_FIL_3;RTD-;PT100 / borne module;Entrée analogique via MAX31865;À câbler;Troisième conducteur ; autre côté de l'élément résistif	
+SEN-05;Sonde température substrat Etage 3;PONT_F-_RTD-;F- ↔ RTD-;Pontage sur module;Liaison;À vérifier;Pour le type de breakout décrit : F- doit être relié à RTD- par le cavalier/pont prévu. Vérifier la sérigraphie et les jumpers du module avant câblage.	
+SEN-05;Sonde température substrat Etage 3;CONFIG_3_FILS;FORCE2 ↔ FORCE+;Configuration interne MAX31865;Liaison;À vérifier;En mode 3 fils, FORCE2 est relié à FORCE+ côté circuit MAX31865 ; sur un breakout cette liaison peut être réalisée par ses pistes/jumpers.	
+EXT-01;Extension d'interface MCP23017;SDA;GPIO14;I2C;Bidirectionnel;Affecté;Adresse I2C 0x20 ; résistances de tirage et alimentation logique à vérifier	
+EXT-01;Extension d'interface MCP23017;SCL;GPIO21;I2C;Entrée;Affecté;Bus I2C partagé	
+EXT-01;Extension d'interface MCP23017;GPA0;GPA0;GPIO;Sortie;Affecté;CS MAX31865 étage 1 ; prévoir état haut au démarrage	
+EXT-01;Extension d'interface MCP23017;GPA1;GPA1;GPIO;Sortie;Affecté;CS MAX31865 étage 2 ; prévoir état haut au démarrage	
+EXT-01;Extension d'interface MCP23017;GPA2;GPA2;GPIO;Sortie;Affecté;CS MAX31865 étage 3 ; prévoir état haut au démarrage	
+EXT-01;Extension d'interface MCP23017;GPB0;GPB0;GPIO;Sortie;À valider;Commande relais K1 via adaptation électrique ; ne pas alimenter directement une bobine	
+EXT-01;Extension d'interface MCP23017;GPB1;GPB1;GPIO;Sortie;À valider;Commande relais K2 via adaptation électrique	
+EXT-01;Extension d'interface MCP23017;GPB2;GPB2;GPIO;Sortie;À valider;Commande relais K3 via adaptation électrique	
+EXT-01;Extension d'interface MCP23017;GPB3;GPB3;GPIO;Sortie;À valider;Commande relais K4 via adaptation électrique	
+EXT-01;Extension d'interface MCP23017;GPB4;GPB4;GPIO;Sortie;À valider;Commande relais K5 via adaptation électrique	
+EXT-01;Extension d'interface MCP23017;GPB5;GPB5;GPIO;Sortie;Réservé;Sortie disponible	
+EXT-01;Extension d'interface MCP23017;GPB6;GPB6;GPIO;Sortie;Réservé;Sortie disponible	
+EXT-01;Extension d'interface MCP23017;GPB7;GPB7;GPIO;Sortie;Réservé;Sortie disponible	
+EXT-01;Extension d'interface MCP23017;GPA3;GPA3;GPIO;Sortie;Réservé;Sortie disponible	
+EXT-01;Extension d'interface MCP23017;GPA4;GPA4;GPIO;Sortie;Réservé;Sortie disponible	
+EXT-01;Extension d'interface MCP23017;GPA5;GPA5;GPIO;Sortie;Réservé;Sortie disponible	
+EXT-01;Extension d'interface MCP23017;GPA6;GPA6;GPIO;Sortie;Réservé;Sortie disponible	
+EXT-01;Extension d'interface MCP23017;GPA7;GPA7;GPIO;Sortie;Réservé;Sortie disponible	
+REL-01;Module relais 5 V 8 voies;IN1;GPB0;GPIO via interface d'adaptation;Entrée;À valider;Commande K1 – Chauffage soufflant ; vérifier polarité active et compatibilité électrique	
+REL-01;Module relais 5 V 8 voies;IN2;GPB1;GPIO via interface d'adaptation;Entrée;À valider;Commande K2 – Tapis chauffants ; vérifier polarité active et compatibilité électrique	
+REL-01;Module relais 5 V 8 voies;IN3;GPB2;GPIO via interface d'adaptation;Entrée;À valider;Commande K3 – Éclairages ; vérifier polarité active et compatibilité électrique	
+REL-01;Module relais 5 V 8 voies;IN4;GPB3;GPIO via interface d'adaptation;Entrée;À valider;Commande K4 – Humidificateur ; vérifier polarité active et compatibilité électrique	
+REL-01;Module relais 5 V 8 voies;IN5;GPB4;GPIO via interface d'adaptation;Entrée;À valider;Commande K5 – Ventilateur de l'armoire ; vérifier polarité active et compatibilité électrique	
+REL-01;Module relais 5 V 8 voies;IN6;Non connecté;GPIO;Entrée;Réservé;Relais disponible	 non câblé
+REL-01;Module relais 5 V 8 voies;IN7;Non connecté;GPIO;Entrée;Réservé;Relais disponible	 non câblé
+REL-01;Module relais 5 V 8 voies;IN8;Non connecté;GPIO;Entrée;Réservé;Relais disponible	 non câblé
+ACT-01;Chauffage soufflant;Commande;K1 / IN1;Relais;Commande;À valider;Pilotage par relais K1	
+ACT-02;Tapis chauffants;Commande;K2 / IN2;Relais;Commande;À valider;Commande groupée des quatre tapis	
+ACT-03;Éclairages;Commande;K3 / IN3;Relais;Commande;À valider;Commande groupée des cinq éclairages	
+ACT-04;Humidificateur;Commande;K4 / IN4;Relais;Commande;À valider;Pilotage par relais K4	
+ACT-05;Ventilateur de l'armoire;Commande;K5 / IN5;Relais;Commande;À valider;Pilotage par relais K5	
