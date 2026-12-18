@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BOM_DIR = ROOT / "hardware" / "bom"
 COMPONENTS_FILE = BOM_DIR / "components.csv"
 PINS_FILE = BOM_DIR / "pin_assignments.csv"
-HARDWARE_FILE = ROOT / "docs" / "hardware.md"
+README_FILE = ROOT / "README.md"
 
 CSV_DELIMITER = ";"
 
@@ -120,13 +120,6 @@ def load_components():
         )
 
     check_columns(COMPONENTS_FILE, COMPONENT_COLUMNS)
-    with COMPONENTS_FILE.open("r", encoding="utf-8-sig", newline="") as file:
-        reader = csv.reader(file, delimiter=CSV_DELIMITER)
-
-        for row in reader:
-            print("Nombre de colonnes :", len(row))
-            print(row)
-
     components = read_csv(COMPONENTS_FILE)
 
     ids = [row["id"].strip() for row in components]
@@ -136,17 +129,6 @@ def load_components():
 
     if len(ids) != len(set(ids)):
         raise ValueError("Des identifiants de composants sont en double.")
-
-        print("\n--- DIAGNOSTIC COMPONENTS ---")
-    print("Colonnes :", list(components[0].keys()) if components else "Aucun composant")
-
-    for component in components:
-        print(
-            repr(component.get("id")),
-            repr(component.get("pin_assignment_required")),
-            is_true(component.get("pin_assignment_required"))
-        )
-    print("--- FIN DIAGNOSTIC ---\n")
 
     return components
 
@@ -300,7 +282,7 @@ def generate_pins_table(pins):
 
 
 # ============================================================
-# 4. MISE À JOUR DE HARDWARE.MD
+# 4. MISE À JOUR DE README.MD
 # ============================================================
 
 def replace_section(content, name, generated):
@@ -309,7 +291,7 @@ def replace_section(content, name, generated):
 
     if start not in content or end not in content:
         raise ValueError(
-            f"Marqueurs {name} introuvables dans hardware.md."
+            f"Marqueurs {name} introuvables dans README.md."
         )
 
     before, remainder = content.split(start, 1)
@@ -318,26 +300,25 @@ def replace_section(content, name, generated):
     return before + start + "\n" + generated + "\n" + end + after
 
 
-def update_hardware(components, pins):
-    if not HARDWARE_FILE.exists():
+def update_readme(components, pins):
+    if not README_FILE.exists():
         raise FileNotFoundError(
-            f"Fichier introuvable : {HARDWARE_FILE}"
+            f"Fichier introuvable : {README_FILE}"
         )
 
-    content = HARDWARE_FILE.read_text(encoding="utf-8")
+    content = README_FILE.read_text(encoding="utf-8")
 
     tables = {
         "BOM": generate_inventory_table(components),
-        "INTERFACES": generate_interfaces_table(components),
         "PINS": generate_pins_table(pins),
     }
 
     for name, table in tables.items():
         content = replace_section(content, name, table)
 
-    HARDWARE_FILE.write_text(content, encoding="utf-8")
+    README_FILE.write_text(content, encoding="utf-8")
 
-    print("hardware.md mis à jour avec succès.")
+    print("README.md mis à jour avec succès.")
 
 
 # ============================================================
@@ -345,14 +326,14 @@ def update_hardware(components, pins):
 # ============================================================
 
 def main():
-    print("Génération de la documentation matérielle...")
+    print("Mise à jour du README.md...")
 
     components = load_components()
     pins = synchronize_pins(components)
 
-    update_hardware(components, pins)
+    update_readme(components, pins)
 
-    print("Génération terminée.")
+    print("Mise à jour terminée.")
 
 
 if __name__ == "__main__":
