@@ -110,6 +110,84 @@ Les affectations de broches sont maintenues dans `hardware/bom/pin_assignments.c
 | ACT-05 | Ventilateur de l'armoire | Commande | K5 / IN5 | Relais | Commande | À valider | Pilotage par relais K5 |
 <!-- PINS:END -->
 
+## Datasheets
+
+| Composant | Référence | Lien |
+| --- | --- | --- |
+| WT32-SC01 Plus | WT32-SC01 | [Datasheet PDF](docs/datasheets/WT32-SC01.pdf) |
+| SHT31 | SHT31 | [Datasheet PDF](docs/datasheets/SHT31%20Datasheet.pdf) |
+| SCD40 | SCD40/SCD41 | [Datasheet PDF](docs/datasheets/CD_DS_SCD40_SCD41_Datasheet_D1.pdf) |
+| MAX31865 | MAX31865 | [Datasheet PDF](docs/datasheets/MAX31865%20Datasheet.pdf) |
+| MCP23017 | CJMCU-2317 | [Datasheet PDF](docs/datasheets/MCP23017%20Datasheet.pdf) |
+| HDR-60-5 | HDR-60-5 | [Datasheet PDF](docs/datasheets/HDR-60-5.PDF) |
+
+## Schémas et câblage
+
+### Schéma électronique
+
+Le schéma complet du projet est disponible dans :
+- [`docs/schematics/Schéma_CCDE_seedling_cabinet.pdf`](docs/schematics/Schéma_CCDE_seedling_cabinet.pdf)
+
+### Plan de câblage
+
+#### Bus I2C (GPIO14/GPIO21)
+
+```
+ESP32 WT32-SC01 Plus
+├── GPIO14 (SDA) ──────┬─── SHT31 (SEN-01) @ 0x44
+│                      ├─── SCD40 (SEN-02) @ 0x62
+│                      └─── MCP23017 (EXT-01) @ 0x20
+│
+└── GPIO21 (SCL) ──────┬─── SHT31 (SEN-01)
+                       ├─── SCD40 (SEN-02)
+                       └─── MCP23017 (EXT-01)
+```
+
+#### Bus SPI (GPIO10, GPIO11, GPIO12)
+
+```
+ESP32 WT32-SC01 Plus
+├── GPIO10 (SCLK) ─────┬─── MAX31865 Étage 1 (SEN-03)
+│                      ├─── MAX31865 Étage 2 (SEN-04)
+│                      └─── MAX31865 Étage 3 (SEN-05)
+│
+├── GPIO11 (MOSI) ─────┬─── MAX31865 Étage 1
+│                      ├─── MAX31865 Étage 2
+│                      └─── MAX31865 Étage 3
+│
+└── GPIO12 (MISO) ─────┬─── MAX31865 Étage 1
+                       ├─── MAX31865 Étage 2
+                       └─── MAX31865 Étage 3
+
+Chip Select via MCP23017:
+├── GPA0 ──── MAX31865 Étage 1 (CS)
+├── GPA1 ──── MAX31865 Étage 2 (CS)
+└── GPA2 ──── MAX31865 Étage 3 (CS)
+```
+
+#### Relais (via MCP23017)
+
+```
+MCP23017 (EXT-01) @ I2C 0x20
+├── GPB0 ──── Relais IN1 ──── ACT-01 : Chauffage soufflant
+├── GPB1 ──── Relais IN2 ──── ACT-02 : Tapis chauffants
+├── GPB2 ──── Relais IN3 ──── ACT-03 : Éclairages
+├── GPB3 ──── Relais IN4 ──── ACT-04 : Humidificateur
+└── GPB4 ──── Relais IN5 ──── ACT-05 : Ventilateur de l'armoire
+```
+
+#### Sondes de température PT100
+
+```
+Chaque sonde PT100 (SEN-03, SEN-04, SEN-05) se connecte à son module MAX31865 correspondant :
+
+PT100 3-fils
+├─ Fil 1 (F+)  ──── F+ du module MAX31865
+├─ Fil 2 (RTD+) ──── RTD+ du module MAX31865
+├─ Fil 3 (RTD-) ──── RTD- du module MAX31865
+└─ Cavalier : F- ↔ RTD- sur le module (vérifier la sérigraphie)
+```
+
 ## Mise à jour
 
 Lorsque vous modifiez les fichiers CSV (`hardware/bom/components.csv` ou `hardware/bom/pin_assignments.csv`), exécutez le script de génération pour mettre à jour ce README :
@@ -120,7 +198,5 @@ python scripts/generate_hardware.py
 
 ## Documentation additionnelle
 
-- `hardware/datasheets/` : Fiches techniques des composants
-- `hardware/schematics/` : Schémas électroniques
-- `hardware/wiring/` : Plans de câblage
 - `firmware/` : Code source ESP32
+- `media/` : Photographies du projet
