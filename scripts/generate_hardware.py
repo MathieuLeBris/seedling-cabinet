@@ -200,29 +200,6 @@ def synchronize_pins(components):
 # 3. GÉNÉRATION DES TABLEAUX MARKDOWN
 # ============================================================
 
-def generate_datasheets_table(components):
-    headers = [
-        "Composant",
-        "Référence",
-        "Datasheet",
-    ]
-
-    rows = []
-
-    for component in components:
-        datasheet_url = (component.get("datasheet_url") or "").strip()
-        if not datasheet_url or datasheet_url == "/":
-            continue
-
-        rows.append([
-            component["name"],
-            component["reference"],
-            f"[PDF]({datasheet_url})",
-        ])
-
-    return make_table(headers, rows) if rows else "Aucune datasheet disponible"
-
-
 def generate_inventory_table(components):
     headers = [
         "ID",
@@ -231,6 +208,7 @@ def generate_inventory_table(components):
         "Référence",
         "Quantité",
         "Statut",
+        "Datasheet",
     ]
 
     rows = [
@@ -241,6 +219,7 @@ def generate_inventory_table(components):
             c["reference"],
             c["quantity"],
             c["status"],
+            f"[PDF]({c['datasheet_url']})" if (c.get("datasheet_url") or "").strip() and c.get("datasheet_url") != "/" else "—",
         ]
         for c in components
     ]
@@ -334,7 +313,6 @@ def update_readme(components, pins):
 
     tables = {
         "BOM": generate_inventory_table(components),
-        "DATASHEETS": generate_datasheets_table(components),
         "PINS": generate_pins_table(pins),
     }
 

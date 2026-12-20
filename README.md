@@ -15,22 +15,22 @@ Le projet s'appuie sur un microcontrôleur ESP32 pour assurer l'acquisition des 
 La nomenclature des composants est maintenue dans `hardware/bom/components.csv`. Le tableau ci-dessous est généré automatiquement par le script `scripts/generate_hardware.py`.
 
 <!-- BOM:START -->
-| ID | Composant | Fabricant | Référence | Quantité | Statut |
-| --- | --- | --- | --- | --- | --- |
-| CTRL-01 | Carte contrôleur | Espressif | WT32-SC01 Plus | 1 | Acheté |
-| SEN-01 | Capteur température / humidité | Sensirion | SHT31 | 1 | en stock |
-| SEN-02 | Capteur CO2 | Sensirion | SCD40 | 1 | Acheté |
-| SEN-03 | Sonde température substrat Etage 1 | YOURRYONG DE | 763312624936 | 1 | Acheté |
-| SEN-04 | Sonde température substrat Etage 2 | YOURRYONG DE | 763312624936 | 1 | Acheté |
-| SEN-05 | Sonde température substrat Etage 3 | YOURRYONG DE | 763312624936 | 1 | Acheté |
-| EXT-01 | Extension d'interface MCP23017 | GERUI | CJMCU-2317 | 1 | Acheté |
-| REL-01 | Module Relais 5V DC 8 modules | ELEGOO | FR-EL-SM-005 | 1 | Acheté |
-| PWR-01 | Alimentation basse tension (5a) | MEAN WELL | HDR-60-5 | 1 | Acheté |
-| ACT-01 | Chauffage soufflant (1) | / | équipement existant | 1 | Installé |
-| ACT-02 | Tapis chauffants(4) | / | équipement existant | 1 | Installé |
-| ACT-03 | Eclairages(5) | / | équipement existant | 1 | Installé |
-| ACT-04 | Humidificateur (1) | / | équipement existant | 1 | Installé |
-| ACT-05 | Ventilateur de l'armoire | / | équipement existant | 1 | Installé |
+| ID | Composant | Fabricant | Référence | Quantité | Statut | Datasheet |
+| --- | --- | --- | --- | --- | --- | --- |
+| CTRL-01 | Carte contrôleur | Espressif | WT32-SC01 Plus | 1 | Acheté | [PDF](docs/datasheets/WT32-SC01.pdf) |
+| SEN-01 | Capteur température / humidité | Sensirion | SHT31 | 1 | en stock | [PDF](docs/datasheets/SHT31%20Datasheet.pdf) |
+| SEN-02 | Capteur CO2 | Sensirion | SCD40 | 1 | Acheté | [PDF](docs/datasheets/CD_DS_SCD40_SCD41_Datasheet_D1.pdf) |
+| SEN-03 | Sonde température substrat Etage 1 | YOURRYONG DE | 763312624936 | 1 | Acheté | [PDF](docs/datasheets/MAX31865%20Datasheet.pdf) |
+| SEN-04 | Sonde température substrat Etage 2 | YOURRYONG DE | 763312624936 | 1 | Acheté | [PDF](docs/datasheets/MAX31865%20Datasheet.pdf) |
+| SEN-05 | Sonde température substrat Etage 3 | YOURRYONG DE | 763312624936 | 1 | Acheté | [PDF](docs/datasheets/MAX31865%20Datasheet.pdf) |
+| EXT-01 | Extension d'interface MCP23017 | GERUI | CJMCU-2317 | 1 | Acheté | [PDF](docs/datasheets/MCP23017%20Datasheet.pdf) |
+| REL-01 | Module Relais 5V DC 8 modules | ELEGOO | FR-EL-SM-005 | 1 | Acheté | — |
+| PWR-01 | Alimentation basse tension (5a) | MEAN WELL | HDR-60-5 | 1 | Acheté | [PDF](docs/datasheets/HDR-60-5.PDF) |
+| ACT-01 | Chauffage soufflant (1) | / | équipement existant | 1 | Installé | — |
+| ACT-02 | Tapis chauffants(4) | / | équipement existant | 1 | Installé | — |
+| ACT-03 | Eclairages(5) | / | équipement existant | 1 | Installé | — |
+| ACT-04 | Humidificateur (1) | / | équipement existant | 1 | Installé | — |
+| ACT-05 | Ventilateur de l'armoire | / | équipement existant | 1 | Installé | — |
 <!-- BOM:END -->
 
 ## Matrice de câble
@@ -113,21 +113,6 @@ Les affectations de broches sont maintenues dans `hardware/bom/pin_assignments.c
 ## Schémas et câblage
 
 Schéma électronique : [`docs/schematics/Schéma_CCDE_seedling_cabinet.pdf`](docs/schematics/Schéma_CCDE_seedling_cabinet.pdf)
-
-## Datasheets
-
-<!-- DATASHEETS:START -->
-| Composant | Référence | Datasheet |
-| --- | --- | --- |
-| Carte contrôleur | WT32-SC01 Plus | [PDF](docs/datasheets/WT32-SC01.pdf) |
-| Capteur température / humidité | SHT31 | [PDF](docs/datasheets/SHT31%20Datasheet.pdf) |
-| Capteur CO2 | SCD40 | [PDF](docs/datasheets/CD_DS_SCD40_SCD41_Datasheet_D1.pdf) |
-| Sonde température substrat Etage 1 | 763312624936 | [PDF](docs/datasheets/MAX31865%20Datasheet.pdf) |
-| Sonde température substrat Etage 2 | 763312624936 | [PDF](docs/datasheets/MAX31865%20Datasheet.pdf) |
-| Sonde température substrat Etage 3 | 763312624936 | [PDF](docs/datasheets/MAX31865%20Datasheet.pdf) |
-| Extension d'interface MCP23017 | CJMCU-2317 | [PDF](docs/datasheets/MCP23017%20Datasheet.pdf) |
-| Alimentation basse tension (5a) | HDR-60-5 | [PDF](docs/datasheets/HDR-60-5.PDF) |
-<!-- DATASHEETS:END -->
 
 ## Mise à jour
 
