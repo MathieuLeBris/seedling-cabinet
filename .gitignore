@@ -26,3 +26,7 @@ __pycache__/
 .pio/
 
 /hardware/CCDE_seedling_cabinet
+
+/firmware/build
+/firmware/managed_components
+
